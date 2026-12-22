@@ -1,4 +1,4 @@
-# Spec 0001 — Foundation design
+# Spec 0001: Foundation design
 
 ## Shape
 
@@ -11,7 +11,7 @@ calls verify.
 
 ### Schema layer (`src/commit_provenance/schema/`)
 
-- `loader.py` — loads and validates `provenance.schema.json` and
+- `loader.py`: loads and validates `provenance.schema.json` and
   `session.schema.json` once at startup; caches the validators.
 
 ### Session adapters (`src/commit_provenance/emit/session_loaders/`)
@@ -24,10 +24,10 @@ def load(session_path: Path) -> SessionRecord: ...
 
 Initial adapters:
 
-- `claude_code.py` — reads a Claude Code session JSON.
-- `codex.py` — reads an OpenAI Codex session metadata file.
-- `cursor.py` — reads Cursor's chat-session export format.
-- `devin.py` — reads Devin's run-transcript export.
+- `claude_code.py`: reads a Claude Code session JSON.
+- `codex.py`: reads an OpenAI Codex session metadata file.
+- `cursor.py`: reads Cursor's chat-session export format.
+- `devin.py`: reads Devin's run-transcript export.
 
 In v0 only `claude_code` is required to be implemented; the others
 are stubs that raise `NotImplementedError`.
@@ -50,13 +50,13 @@ are stubs that raise `NotImplementedError`.
 ### Sign / verify (`src/commit_provenance/sign/`,
 `src/commit_provenance/verify/`)
 
-- `sign/ed25519.py` — wraps the `cryptography` package. Key files
+- `sign/ed25519.py`: wraps the `cryptography` package. Key files
   live at `~/.config/commit-provenance/keys/<keyname>.{pub,key}` by
   default; path is overridable via `--keyfile`.
-- `keygen` — creates a local Ed25519 keypair for development and
+- `keygen`: creates a local Ed25519 keypair for development and
   dogfood use. Hosted KMS / HSM integration is outside spec 0001.
-- `verify/cli.py` — `git provenance verify <range>`.
-- `verify/conformance.py` — the script run in CI; reads the configured
+- `verify/cli.py`: `git provenance verify <range>`.
+- `verify/conformance.py`: the script run in CI; reads the configured
   range from `pyproject.toml` `[tool.commit_provenance]`.
 
 ### Blame walker (`src/commit_provenance/blame/walker.py`)
@@ -69,12 +69,12 @@ In v0 the walker is a CLI command, not yet a GitHub App surface.
 
 ### Hooks (`hooks/`)
 
-- `pre-commit` — bash wrapper that invokes `git provenance emit
+- `pre-commit`: bash wrapper that invokes `git provenance emit
   --staged --session-from-env` (reads `$COMMIT_PROVENANCE_SESSIONS`).
-- `post-commit` — patches the pending record with `HEAD`, signs it,
+- `post-commit`: patches the pending record with `HEAD`, signs it,
   renames it to `.provenance/<short_sha>.json`, stages it, and amends
   once while `COMMIT_PROVENANCE_AMENDING=1` prevents recursion.
-- `pre-push` — invokes `git provenance verify ORIG_HEAD..HEAD` and
+- `pre-push`: invokes `git provenance verify ORIG_HEAD..HEAD` and
   exits non-zero on failure.
 
 ### GitHub Action (`github-app/action.yml`)

@@ -1,8 +1,8 @@
-# Spec 0001 — Foundation tasks
+# Spec 0001: Foundation tasks
 
 Ordered task list for the first 2-3 PRs after the scaffold.
 
-## PR 1 — package skeleton plus schemas plus claude-code adapter
+## PR 1: package skeleton plus schemas plus claude-code adapter
 
 - [ ] Add `pyproject.toml` declaring `commit-provenance` and the
       `git-provenance` CLI entry.
@@ -19,7 +19,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `decisions/DEC-CP-001-signing-choice.md`,
       `decisions/DEC-CP-002-attribution-taxonomy.md`.
 
-## PR 2 — sign / verify plus emit CLI
+## PR 2: sign / verify plus emit CLI
 
 - [ ] Add `src/commit_provenance/sign/ed25519.py`.
 - [ ] Add `git provenance keygen --out <path>` per R-CP-013.
@@ -36,7 +36,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `scripts/voice_lint.py`,
       `scripts/validate_schemas.py`.
 
-## PR 3 — hooks plus GitHub Action plus dogfood
+## PR 3: hooks plus GitHub Action plus dogfood
 
 - [ ] Add `hooks/pre-commit`, `hooks/post-commit`, and
       `hooks/pre-push`.
