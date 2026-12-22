@@ -123,13 +123,13 @@ git provenance verify HEAD~5..HEAD
 commit-provenance keeps the receipt at the commit; the neighbors enforce and
 extend it:
 
-- [proof-gate-runner](https://github.com/AthenaTheOwl/proof-gate-runner) — the
+- [proof-gate-runner](https://github.com/AthenaTheOwl/proof-gate-runner): the
   drop-in GitHub Action that runs the conformance gate on AI-PRs, the layer that
   would reject an unsigned AI-mixed commit on push.
-- [agent-notary-layer](https://github.com/AthenaTheOwl/agent-notary-layer) — the
+- [agent-notary-layer](https://github.com/AthenaTheOwl/agent-notary-layer): the
   receiver-attested receipt schema for cross-org agent actions; same signing
   instinct applied to actions instead of commits.
-- [mcp-security-lab](https://github.com/AthenaTheOwl/mcp-security-lab) — the
+- [mcp-security-lab](https://github.com/AthenaTheOwl/mcp-security-lab): the
   default-deny tool policies for the agents whose edits this repo attributes.
 
 ## Layout

@@ -1,4 +1,4 @@
-# AGENTS.md — commit-provenance
+# AGENTS.md: commit-provenance
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. Same conventions as the rest of the AthenaTheOwl
@@ -46,9 +46,9 @@ uv run pytest
 That is the only gate today. `scripts/` and `eval/` do not exist yet.
 Spec 0001 names `scripts/voice_lint.py`, `scripts/validate_schemas.py`,
 `eval/signature_round_trip.py`, and `eval/schema_conformance.py`; none
-is built. The intended rule — a PR that touches code without producing
+is built. The intended rule (a PR that touches code without producing
 a corresponding provenance record fails `eval/schema_conformance.py`,
-with this repo dogfooding the gate on itself — is a plan until that
+with this repo dogfooding the gate on itself) is a plan until that
 script exists. Do not cite it as if it runs.
 
 ## Out of scope
